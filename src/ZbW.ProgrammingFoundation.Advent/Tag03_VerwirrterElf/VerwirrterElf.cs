@@ -1,3 +1,5 @@
+using System.Reflection.Metadata.Ecma335;
+
 namespace ZbW.ProgrammingFoundation.Advent.Tag03_VerwirrterElf;
 
 // ============================================================
@@ -21,22 +23,27 @@ public static class VerwirrterElf
   {
     const int ElfCount = 4;
 
-    // Pips wollte hier den Preis pro Guetzli speichern, aber der Compiler hat gemeckert.
-    // Deshalb hat er die Zeile auskommentiert und rechnet mit 0 weiter.
-    // decimal pricePerCookie = 0.40;
-    decimal pricePerCookie = 0;
+    // Fehler 1: Bei der Wertzuweisung das "m" vergessen
+    decimal pricePerCookie = 0.40m;
 
     Console.Write("Wie viele Guetzli sind in der Dose? ");
-    int cookies = int.Parse(Console.ReadLine());
+    // Fehler 2: int.Parse stürzt bei einem ungültigen Wert ab. int.TryParse verwenden!
+    if (!int.TryParse(Console.ReadLine(), out int cookies))
+    {
+      Console.WriteLine("Ungültige Eingabe.");
+      return;
+    }
 
-    double cookiesPerElf = cookies / ElfCount;
+    // Fehler 3: Bei der Division muss mindestens ein Datentyp als double gecastet werden.
+    double cookiesPerElf = (double)cookies / ElfCount;
     decimal totalPrice = cookies * pricePerCookie;
 
     Console.WriteLine($"Jeder Elf bekommt {cookiesPerElf:F2} Guetzli.");
     Console.WriteLine($"Die Dose ist {totalPrice:F2} CHF wert.");
 
     bool isNaughty = false;
-    if (isNaughty = true)
+    // Fehler 4: isNaughty = true ist immer true. Vergleichsoperator == verwenden!
+    if (isNaughty == true)
     {
       Console.WriteLine("Rute statt Guetzli!");
     }
