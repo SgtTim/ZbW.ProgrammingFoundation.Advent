@@ -21,19 +21,20 @@ public static class Rechenmaschine
     Console.WriteLine("=== Die Werkstatt-Rechenmaschine ===\n");
 
     // TODO 1: Vermutung eintragen, dann starten und vergleichen.
-    Console.WriteLine(17 / 5);                  // Vermutung: ___
-    Console.WriteLine(17 % 5);                  // Vermutung: ___
-    Console.WriteLine(17 / 5.0);                // Vermutung: ___
-    Console.WriteLine((double)17 / 5);          // Vermutung: ___
+    Console.WriteLine(17 / 5);                  // Vermutung: 3
+    Console.WriteLine(17 % 5);                  // Vermutung: 2
+    Console.WriteLine(17 / 5.0);                // Vermutung: 3.4
+    Console.WriteLine((double)17 / 5);          // Vermutung: 3.4
 
     // TODO 2: Hier wird es knifflig – achte auf die Reihenfolge.
-    Console.WriteLine("Tag " + 1 + 2);          // Vermutung: ___
-    Console.WriteLine($"{1 + 2}");              // Vermutung: ___
+    Console.WriteLine("Tag " + 1 + 2);          // Vermutung: 12
+    Console.WriteLine($"{1 + 2}");              // Vermutung: 3
 
     // TODO 3: Welcher Operator wird zuerst ausgewertet?
-    Console.WriteLine(true && !false || false); // Vermutung: ___
+    Console.WriteLine(true && !false || false); // Vermutung: true
 
     // TODO 4 (Bonus): Wie bringst du "Tag 3" auf den Bildschirm,
     //                 ohne die Zahlen 1 und 2 zu entfernen?
+    Console.WriteLine($"Tag {1 + 2}");
   }
 }
