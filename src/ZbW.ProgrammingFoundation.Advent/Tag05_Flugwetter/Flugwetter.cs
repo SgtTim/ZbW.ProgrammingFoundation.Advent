@@ -32,14 +32,13 @@ public static class Flugwetter
   /// <returns>Freigabetext.</returns>
   public static string GetClearance(Weather weather)
   {
-    // TODO 1: switch expression
-    //         return weather switch
-    //         {
-    //           Weather.Clear => "Start frei",
-    //           ...
-    //           _ => "Unbekannt"
-    //         };
-    throw new NotImplementedException("TODO: GetClearance implementieren");
+    return weather switch
+    {
+      Weather.Clear => "Start frei",
+      Weather.Snow => "Start frei, langsam fliegen",
+      Weather.Storm => "Kein Start",
+      Weather.Fog => "Start frei"
+    };
   }
 
   /// <summary>
@@ -49,8 +48,9 @@ public static class Flugwetter
   /// <returns>Freigabe, bei Nebel mit " – Rudolph vorne!".</returns>
   public static string GetFlightInfo(Weather weather)
   {
-    // TODO 2: GetClearance aufrufen und mit ?: bei Weather.Fog den Zusatz anhängen
-    throw new NotImplementedException("TODO: GetFlightInfo implementieren");
+    string freigabe = GetClearance(weather);
+    freigabe += weather == Weather.Fog ? " - Rudolph vorne" : "";
+    return freigabe;
   }
 
   /// <summary>
@@ -58,9 +58,9 @@ public static class Flugwetter
   /// </summary>
   public static void Start()
   {
-    // TODO 3: Für jede Wetterlage eine Zeile ausgeben, z. B.
-    //         Console.WriteLine($"{Weather.Clear}: {GetFlightInfo(Weather.Clear)}");
-
-    throw new NotImplementedException("TODO: Start implementieren");
+    Console.WriteLine($"{Weather.Clear}: {GetFlightInfo(Weather.Clear)}");
+    Console.WriteLine($"{Weather.Fog}: {GetFlightInfo(Weather.Fog)}");
+    Console.WriteLine($"{Weather.Snow}: {GetFlightInfo(Weather.Snow)}");
+    Console.WriteLine($"{Weather.Storm}: {GetFlightInfo(Weather.Storm)}");
   }
 }
