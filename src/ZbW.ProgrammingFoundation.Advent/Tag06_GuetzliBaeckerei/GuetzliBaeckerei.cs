@@ -128,6 +128,11 @@ public static class GuetzliBaeckerei
     decimal discount = GetDiscountPercent(sheet);
     decimal KostenRabatt = Kosten - (Kosten * discount);
 
-    Console.WriteLine($"Mehl: {Mehl}g | Zucker: {Zucker}g | Preis: {Kosten:F2} | Rabatt: {discount * 100}% | Total: {KostenRabatt:F2}");
+    Console.WriteLine($"Mehl: {Mehl}g | " +
+                      $"Zucker: {Zucker}g | " +
+                      $"Zeit: {bakeMinutes} Min. | " +
+                      $"Preis: {Kosten:F2} | " +
+                      $"Rabatt: {discount * 100:F0}% | " +
+                      $"Total: {KostenRabatt:F2}");
   }
 }
