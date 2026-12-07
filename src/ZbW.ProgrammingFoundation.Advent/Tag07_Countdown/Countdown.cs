@@ -13,19 +13,26 @@ namespace ZbW.ProgrammingFoundation.Advent.Tag07_Countdown;
 
 public static class Countdown
 {
+  const int MinDay = 1;
+  const int MaxDay = 24;
   /// <summary>
   ///   Gibt den Countdown bis Heiligabend aus.
   /// </summary>
   public static void Start()
   {
-    // TODO 1: for-Schleife von 1 bis 24 (inklusive!)
+    for (int i = MinDay; i <= MaxDay; i++)
+    {
+      string day = $"Tag {i}";
+      if (i % 7 == 6)
+      {
+        day += " 🕯️";
+      }
+      else if (i == 24)
+      {
+        day += " 🎄";
+      }
 
-    // TODO 2: Tag 24 → $"Tag {day} 🎄"
-
-    // TODO 3: Sonntag erkennen: day % 7 == ...  → $"Tag {day} 🕯️"
-
-    // TODO 4: sonst → $"Tag {day}"
-
-    throw new NotImplementedException("TODO: Start implementieren");
+      Console.WriteLine(day);
+    }
   }
 }
