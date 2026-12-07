@@ -33,8 +33,22 @@ public static class GuetzliBaeckerei
   /// <returns>Rabatt in Prozent.</returns>
   public static decimal GetDiscountPercent(int sheets)
   {
-    // TODO: if / else if – grösste Schwelle zuerst prüfen
-    throw new NotImplementedException("TODO: GetDiscountPercent implementieren");
+    decimal discount = 0m;
+
+    if (sheets >= 10)
+    {
+      discount = 0.15m;
+    }
+    else if (sheets >= 5)
+    {
+      discount = 0.10m;
+    }
+    else if (sheets >= 3)
+    {
+      discount = 0.05m;
+    }
+
+    return discount;
   }
 
   /// <summary>
@@ -42,23 +56,78 @@ public static class GuetzliBaeckerei
   /// </summary>
   public static void Start()
   {
-    // TODO 1: Sorten anzeigen und Nummer einlesen (int.TryParse, Bereich 1–4)
-    //         Bei Fehler: Meldung ausgeben und return.
+    Console.WriteLine("1: Mailänderli");
+    Console.WriteLine("2: Zimtstern");
+    Console.WriteLine("3: Brunsli");
+    Console.WriteLine("4: Spitzbuben");
 
-    // TODO 2: Nummer in CookieType umwandeln: (CookieType)(choice - 1)
+    if (!int.TryParse(Console.ReadLine(), out int choice))
+    {
+      Console.WriteLine("Ungültige Eingabe. Muss eine Zahl von 1-4 sein.");
+      return;
+    }
+    if (!(choice >=1 && choice <= 4))
+    {
+      Console.WriteLine("Ungültige Eingabe. Muss eine Zahl von 1-4 sein.");
+      return;
+    }
 
-    // TODO 3: Anzahl Bleche einlesen (int.TryParse, Bereich 1–20)
+    CookieType cookieType = (CookieType)(choice - 1);
 
-    // TODO 4: Mit switch (type) pro Sorte festlegen:
-    //         int flourPerSheet, int sugarPerSheet, int bakeMinutes, decimal costPerSheet
-    //         (Werte siehe README.md)
+    Console.WriteLine("Wieviele Bläche möchtest du? 1-20");
 
-    // TODO 5: Totale berechnen: Mehl, Zucker, Kosten vor Rabatt
+    if (!int.TryParse(Console.ReadLine(), out int sheet))
+    {
+      Console.WriteLine("Ungültige Eingabe. Muss eine Zahl von 1-20 sein.");
+      return;
+    }
+    if (!(sheet >= 1 && sheet <= 20))
+    {
+      Console.WriteLine("Ungültige Eingabe. Muss eine Zahl von 1-20 sein.");
+      return;
+    }
 
-    // TODO 6: Rabatt mit GetDiscountPercent bestimmen, Kosten nach Rabatt berechnen
+    int flourPerSheet = 0;
+    int sugarPerSheet = 0;
+    int bakeMinutes = 0;
+    decimal costPerSheet = 0m;
 
-    // TODO 7: Alles übersichtlich ausgeben (Beträge mit :F2)
+    switch (cookieType)
+    {
+      case CookieType.Mailaenderli:
+        flourPerSheet = 250;
+        sugarPerSheet = 125;
+        bakeMinutes = 10;
+        costPerSheet = 4.50m;
+        break;
 
-    throw new NotImplementedException("TODO: Start implementieren");
+      case CookieType.Zimtstern:
+        sugarPerSheet = 200;
+        bakeMinutes = 6;
+        costPerSheet = 6.20m;
+        break;
+
+      case CookieType.Brunsli:
+        sugarPerSheet = 250;
+        bakeMinutes = 5;
+        costPerSheet = 5.80m;
+        break;
+
+      case CookieType.Spitzbuben:
+        flourPerSheet = 300;
+        sugarPerSheet = 100;
+        bakeMinutes = 8;
+        costPerSheet = 5.10m;
+        break;
+    }
+
+    int Mehl = flourPerSheet * sheet;
+    int Zucker = sugarPerSheet * sheet;
+    decimal Kosten = costPerSheet * sheet;
+
+    decimal discount = GetDiscountPercent(sheet);
+    decimal KostenRabatt = Kosten - (Kosten * discount);
+
+    Console.WriteLine($"Mehl: {Mehl}g | Zucker: {Zucker}g | Preis: {Kosten:F2} | Rabatt: {discount * 100}% | Total: {KostenRabatt:F2}");
   }
 }
