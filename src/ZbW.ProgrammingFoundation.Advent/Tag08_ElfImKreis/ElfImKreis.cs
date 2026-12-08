@@ -18,7 +18,7 @@ public static class ElfImKreis
   /// </summary>
   public static void Start()
   {
-    // TODO 1: Schleife A – Durchläufe: ___  Ausgabe: ___
+    // TODO 1: Schleife A – Durchläufe: 3  Ausgabe: 10, 6, 2
     Console.Write("A: ");
     int a = 10;
     while (a > 0)
@@ -29,7 +29,7 @@ public static class ElfImKreis
 
     Console.WriteLine();
 
-    // TODO 2: Schleife B – Durchläufe: ___  Ausgabe: ___
+    // TODO 2: Schleife B – Durchläufe: 1  Ausgabe: 100
     Console.Write("B: ");
     int b = 100;
     do
@@ -40,7 +40,7 @@ public static class ElfImKreis
 
     Console.WriteLine();
 
-    // TODO 3: Schleife C – Durchläufe: ___  Ausgabe: ___
+    // TODO 3: Schleife C – Durchläufe: 4  Ausgabe: 1, 4, 7, 10
     Console.Write("C: ");
     for (int i = 1; i < 12; i += 3)
     {
@@ -51,7 +51,7 @@ public static class ElfImKreis
 
     // TODO 4: Schleife D soll genau 5 Geschenke verteilen. Finde den Fehler.
     int giftCount = 0;
-    for (int i = 0; i <= 5; i++)
+    for (int i = 0; i < 5; i++)
     {
       giftCount++;
     }
