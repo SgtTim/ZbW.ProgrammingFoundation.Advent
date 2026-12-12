@@ -22,14 +22,23 @@ public static class LebkuchenPasch
   /// <returns>Anzahl Würfe bis zum Pasch.</returns>
   public static int RollUntilDouble(Random random)
   {
-    // TODO 1: Zähler für Würfe anlegen
+    int countThrows = 0;
+    bool isEqual = false;
 
-    // TODO 2: Schleife: zwei Würfel werfen (random.Next(1, 7)), Zähler erhöhen,
-    //         bis beide Würfel gleich sind (do-while passt gut)
+    do
+    {
+      int dice1 = random.Next(1, 7);
+      int dice2 = random.Next(1, 7);
+      countThrows++;
 
-    // TODO 3: Anzahl Würfe zurückgeben
+      if (dice1 == dice2)
+      {
+        isEqual = true;
+      }
 
-    throw new NotImplementedException("TODO: RollUntilDouble implementieren");
+    } while (!isEqual);
+
+    return countThrows;
   }
 
   /// <summary>
@@ -37,12 +46,14 @@ public static class LebkuchenPasch
   /// </summary>
   public static void Start()
   {
-    // TODO 4: Ein Random-Objekt erzeugen
+    Random random = new();
+    int total = 0;
 
-    // TODO 5: for-Schleife über Games, Würfe aufsummieren
+    for (int game = 0; game < Games; game++)
+    {
+      total += RollUntilDouble(random);
+    }
 
-    // TODO 6: Durchschnitt berechnen ((double)total / Games) und mit :F2 ausgeben
-
-    throw new NotImplementedException("TODO: Start implementieren");
+    Console.WriteLine($"Durchschnittliche Würfe bis Pasch: {(double)total / Games:F2}");
   }
 }
