@@ -20,19 +20,27 @@ public static class Tannenbaum
   /// <param name="height">Anzahl Zeilen der Krone.</param>
   public static void DrawTree(int height)
   {
-    // TODO 2: Äussere Schleife über die Zeilen: for (int row = 0; row < height; row++)
+    for (int row = 0; row < height; row++)
+    {
+      for (int spaces = 0; spaces < (height - row - 1); spaces++)
+      {
+        Console.Write(" ");
+      }
+      for (int stars = 0; stars < (2 * row + 1); stars++)
+      {
+        Console.Write("*");
+      }
+      Console.WriteLine();
+    }
 
-    // TODO 3: Innere Schleife 1: height - row - 1 Leerzeichen mit Console.Write(" ")
-
-    // TODO 4: Innere Schleife 2: 2 * row + 1 Sterne mit Console.Write("*")
-    //         Danach Console.WriteLine() für die nächste Zeile.
-
-    // TODO 5: Stamm: height - 1 Leerzeichen, dann "|"
+    for (int i = 0; i < (height - 1); i++)
+    {
+      Console.Write(" ");
+    }
+    Console.Write("|");
 
     // BONUS: Ein Random-Objekt VOR den Schleifen erzeugen,
     //        in der Sternschleife mit random.Next(5) == 0 ein "o" statt "*" ausgeben.
-
-    throw new NotImplementedException("TODO: DrawTree implementieren");
   }
 
   /// <summary>
@@ -40,10 +48,26 @@ public static class Tannenbaum
   /// </summary>
   public static void Start()
   {
-    // TODO 1: Höhe einlesen (int.TryParse, Bereich 3–15)
-    //         Bei Fehler: Meldung und return.
-    //         Danach DrawTree(height) aufrufen.
+    Console.WriteLine("Gib deine gewünschte Höhe ein. Gültig 3 - 15");
+    Console.Write("Höhe: ");
+    string input = Console.ReadLine();
 
-    throw new NotImplementedException("TODO: Start implementieren");
+    if (String.IsNullOrEmpty(input))
+    {
+      Console.WriteLine("Ungültige Eingabe. Gültig ist eine Zahl von 3 - 15");
+      return;
+    }
+    if (!int.TryParse(input, out int height))
+    {
+      Console.WriteLine($"Ungültige Eingabe: {input}. Gültig ist eine Zahl von 3 - 15");
+      return;
+    }
+    if (height < 3 || height > 15)
+    {
+      Console.WriteLine($"Ungültige Höhe: {height}. Gültig ist eine Zahl vonm 3 - 15");
+      return;
+    }
+
+    DrawTree(height);
   }
 }
