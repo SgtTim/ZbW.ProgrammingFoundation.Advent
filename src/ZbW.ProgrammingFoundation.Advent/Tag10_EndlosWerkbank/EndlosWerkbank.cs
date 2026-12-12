@@ -21,12 +21,14 @@ public static class EndlosWerkbank
   /// </summary>
   public static void Start()
   {
+    Random random = new Random();
     string[] toyNames = { "Teddy", "Holzauto", "Kreisel", "Puppe" };
 
     int built = 0;
-    while (built != 10)
+    // Fehler 1: built ist nie == 10. Muss < stehen
+    while (built < 10)
     {
-      Random random = new Random();
+      // Fehler 2: Random Instanz ausserhalb der Schleife erstellt
       string toy = toyNames[random.Next(toyNames.Length)];
 
       built += 3;
@@ -39,8 +41,18 @@ public static class EndlosWerkbank
       int toPack = int.Parse(Console.ReadLine());
       Console.WriteLine($"{toPack} Spielzeuge eingepackt.");
     }
-    catch
+    // Fehler 3: Es wurden keine Exceptions abgefangen
+    catch (ArgumentNullException e)
     {
+      Console.WriteLine(e.Message);
+    }
+    catch (FormatException e)
+    {
+      Console.WriteLine(e.Message);
+    }
+    catch (OverflowException e)
+    {
+      Console.WriteLine(e.Message);
     }
   }
 }
