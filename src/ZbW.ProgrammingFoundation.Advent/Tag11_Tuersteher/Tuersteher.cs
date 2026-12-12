@@ -28,22 +28,42 @@ public static class Tuersteher
   /// <returns>Die gültige Türchen-Nummer oder NoDoor, wenn die Eingabe zu Ende ist.</returns>
   public static int ReadDoorNumber()
   {
-    // TODO 1: Variablen: int door; bool isValid = false;
+    int door = NoDoor;
+    bool isValid = false;
 
-    // TODO 2: do { ... } while (!isValid);
+    do
+    {
+      Console.Write("Welches Türchen? ");
+      string input = Console.ReadLine();
 
-    // TODO 3: In der Schleife:
-    //         - Console.Write("Welches Türchen? ");
-    //         - string input = Console.ReadLine();
-    //           input == null → die Eingabe ist zu Ende (z. B. Ctrl+Z), es kommt nie mehr
-    //           etwas: "Eingabe beendet." ausgeben und NoDoor zurückgeben (sonst Endlosschleife)
-    //         - int.TryParse(input, ...) → false: "Das ist keine Zahl."
-    //         - sonst Bereich prüfen → ausserhalb: "Türchen 1 bis 24, bitte."
-    //         - sonst isValid = true
+      if (input == null)
+      {
+        Console.WriteLine("Eingabe beendet");
+        return NoDoor;
+      }
 
-    // TODO 4: door zurückgeben
+      if (input == "")
+      {
+        Console.WriteLine("Eingabe darf nicht leer sein.");
+        continue;
+      }
 
-    throw new NotImplementedException("TODO: ReadDoorNumber implementieren");
+      if (!int.TryParse(input, out door))
+      {
+        Console.WriteLine($"{input} ist keine Zahl.");
+        continue;
+      }
+      if (door < FirstDoor || door > LastDoor)
+      {
+        Console.WriteLine("Türchen 1 bis 24, bitte.");
+        continue;
+      }
+
+      isValid = true;
+
+    } while (!isValid);
+
+    return door;
   }
 
   /// <summary>
