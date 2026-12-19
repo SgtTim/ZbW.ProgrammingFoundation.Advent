@@ -27,6 +27,7 @@ public static class WunschzettelIndex
   /// <param name="list">Die Wunschliste.</param>
   public static void AddWish(List<string> list)
   {
+    // Da keine Lokale Liste erstellt wird, wird die globale Liste "wishList" referenziert.
     list.Add("Schlitten");
   }
 
@@ -37,16 +38,16 @@ public static class WunschzettelIndex
   {
     string[] wishes = { "Velo", "Buch", "Lego", "Pulli" };
 
-    Console.WriteLine($"A: {wishes[wishes.Length - 1]}");   // Vermutung: ___
-    Console.WriteLine($"B: {wishes[1]}");                   // Vermutung: ___
+    Console.WriteLine($"A: {wishes[wishes.Length - 1]}");   // Vermutung: Pulli
+    Console.WriteLine($"B: {wishes[1]}");                   // Vermutung: Buch
 
     int gifts = 5;
     DoubleValue(gifts);
-    Console.WriteLine($"C: {gifts}");                       // Vermutung: ___
+    Console.WriteLine($"C: {gifts}");                       // Vermutung: 5
 
     List<string> wishList = new List<string> { "Velo" };
     AddWish(wishList);
-    Console.WriteLine($"D: {wishList.Count}");              // Vermutung: ___
-    Console.WriteLine($"E: {wishList[wishList.Count - 1]}"); // Vermutung: ___
+    Console.WriteLine($"D: {wishList.Count}");              // Vermutung: 2
+    Console.WriteLine($"E: {wishList[wishList.Count - 1]}"); // Vermutung: Schlitten
   }
 }
