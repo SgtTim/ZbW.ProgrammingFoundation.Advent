@@ -18,7 +18,12 @@ public static class WunschzettelStatistik
   /// </summary>
   public static decimal Sum(decimal[] values)
   {
-    throw new NotImplementedException("TODO: Sum implementieren");
+    decimal summe = 0m;
+    foreach (decimal value in values)
+    {
+      summe += value;
+    }
+    return summe;
   }
 
   /// <summary>
@@ -26,7 +31,13 @@ public static class WunschzettelStatistik
   /// </summary>
   public static decimal Max(decimal[] values)
   {
-    throw new NotImplementedException("TODO: Max implementieren");
+    decimal max = decimal.MinValue;
+    foreach (decimal value in values)
+    {
+      if (value > max)
+        max = value;
+    }
+    return max;
   }
 
   /// <summary>
@@ -34,7 +45,7 @@ public static class WunschzettelStatistik
   /// </summary>
   public static decimal Average(decimal[] values)
   {
-    throw new NotImplementedException("TODO: Average(decimal[]) implementieren");
+    return Sum(values) / values.Length;
   }
 
   /// <summary>
@@ -42,7 +53,12 @@ public static class WunschzettelStatistik
   /// </summary>
   public static double Average(int[] values)
   {
-    throw new NotImplementedException("TODO: Average(int[]) implementieren");
+    double sum = 0;
+    foreach (int value in values)
+    {
+      sum += value;
+    }
+    return sum / values.Length;
   }
 
   /// <summary>
@@ -53,7 +69,10 @@ public static class WunschzettelStatistik
     decimal[] prices = { 24.90m, 189.00m, 12.50m, 79.90m, 45.00m, 61.00m };
     int[] ages = { 6, 9, 11, 4, 12 };
 
-    // Hinweis: Methoden aufrufen und als Tabelle ausgeben, siehe README.md.
-    throw new NotImplementedException("TODO: Start implementieren");
+    Console.WriteLine($"{"Anzahl Wünsche", -15}: {prices.Length,6}");
+    Console.WriteLine($"{"Summe", -15}: {Sum(prices),6} CHF");
+    Console.WriteLine($"{"Teuerster", -15}: {Max(prices),6} CHF");
+    Console.WriteLine($"{"Durchschnitt", -15}: {Average(prices),6:F2} CHF");
+    Console.WriteLine($"{"Ø Alter", -15}: {Average(ages),6:F2} Jahre");
   }
 }
