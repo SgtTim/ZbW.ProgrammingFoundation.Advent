@@ -27,13 +27,23 @@ public static class KaminKnacker
   /// <exception cref="ArgumentException">Wenn guess nicht aus genau 3 Ziffern besteht.</exception>
   public static int CountCorrectDigits(string code, string guess)
   {
-    // TODO 1: guess prüfen: null, Länge != CodeLength → ArgumentException("Bitte genau 3 Ziffern eingeben.")
+    if (String.IsNullOrEmpty(guess) || guess.Length != CodeLength)
+      throw new ArgumentException("Bitte genau 3 Ziffern eingeben");
 
-    // TODO 2: Jedes Zeichen mit char.IsDigit prüfen → sonst ArgumentException("Nur Ziffern 0–9 erlaubt.")
+    foreach (char character in guess)
+    {
+      if (!char.IsDigit(character))
+        throw new ArgumentException("Nur Ziffern 0-9 erlaubt.");
+    }
 
-    // TODO 3: for-Schleife über die Stellen, code[i] == guess[i] zählen
+    int correctNumbers = 0;
+    for (int i = 0; i < CodeLength; i++)
+    {
+      if (code[i] == guess[i])
+        correctNumbers++;
+    }
 
-    throw new NotImplementedException("TODO: CountCorrectDigits implementieren");
+    return correctNumbers;
   }
 
   /// <summary>
@@ -43,9 +53,16 @@ public static class KaminKnacker
   /// <param name="guess">Der bereits geprüfte Rateversuch.</param>
   public static string BuildHint(string code, string guess)
   {
-    // TODO 4: string hint = ""; für jede Stelle "✓" oder "·" anhängen (mit Leerzeichen dazwischen)
+    string hint = "";
+    for (int i = 0; i < CodeLength; i++)
+    {
+      if (code[i] == guess[i])
+        hint += "✓ ";
+      else
+        hint += "· ";
+    }
 
-    throw new NotImplementedException("TODO: BuildHint implementieren");
+    return hint;
   }
 
   /// <summary>
@@ -53,18 +70,47 @@ public static class KaminKnacker
   /// </summary>
   public static void Start()
   {
-    // TODO 5: Code erzeugen: new Random().Next(0, 1000).ToString("D3")
+    string code = new Random().Next(0, 1000).ToString("D3");
+    int attempts = 0;
+    bool erraten = false;
 
-    // TODO 6: try { ... } finally { Console.WriteLine("Kamin geschlossen."); }
+    Console.WriteLine("Errate den Kamin-Code. Der Code befindet sich im Bereich von 000 - 999. Du hast 10 versuche.\r\n");
 
-    // TODO 7: Im try: Schleife, solange attempts < MaxAttempts und noch nicht geknackt
-    //         - Eingabe lesen
-    //         - try { int correct = CountCorrectDigits(code, input); attempts++; ... }
-    //           catch (ArgumentException ex) { Console.WriteLine(ex.Message); }
-    //         - Meldung, z. B. "✓ · ✓   (2 Ziffern richtig)" – bei 1 heisst es "Ziffer"
+    while (attempts < MaxAttempts && !erraten)
+    {
+      try
+      {
+          Console.Write("Zahl: ");
+          string input = Console.ReadLine();
 
-    // TODO 8: Nach der Schleife: Glückwunsch mit Anzahl Versuchen oder Code verraten
+          int correctDigits = CountCorrectDigits(code, input);
+          string hint = BuildHint(code, input);
 
-    throw new NotImplementedException("TODO: Start implementieren");
+          Console.WriteLine(hint + $" ({correctDigits} {(correctDigits == 1 ? "Ziffer" : "Ziffern")} richtig)");
+
+          attempts++;
+
+          if (input == code)
+            erraten = true;
+      }
+      catch (ArgumentException ex)
+      {
+        Console.WriteLine(ex.Message);
+      }
+      finally
+      {
+        Console.WriteLine("Kamin geschlossen.");
+      }
+    }
+
+    if (erraten)
+    {
+      Console.WriteLine($"Glückwunsch du hast den Code erraten.");
+      Console.WriteLine($"Versuche: {attempts}");
+    }
+    else
+    {
+      Console.WriteLine($"Du hast den Code leider nicht erraten. Korrekt wäre {code}");
+    }
   }
 }
